@@ -322,13 +322,33 @@ void main() {
       equals([DateTime.utc(2024, 2, 25), DateTime.utc(2024, 3, 10)]),
     );
   });
-  test('#81: Occurrence skipped when using after with frequency > daily', () {
-    final rule = RecurrenceRule.fromString('RRULE:FREQ=HOURLY;INTERVAL=1');
-    final start = DateTime.utc(2026, 01, 05, 18, 50, 00);
-    final after = DateTime.utc(2026, 01, 05, 19, 24, 54, 548180);
-    expect(
-      rule.getInstances(start: start, after: after).first,
-      equals(DateTime.utc(2026, 01, 05, 19, 50, 00)),
-    );
+  group('#81: Occurrence skipped when using after with frequency > daily', () {
+    test('(HOURLY)', () {
+      final rule = RecurrenceRule.fromString('RRULE:FREQ=HOURLY;INTERVAL=1');
+      final start = DateTime.utc(2026, 01, 05, 18, 50, 00);
+      final after = DateTime.utc(2026, 01, 05, 19, 24, 54, 548, 180);
+      expect(
+        rule.getInstances(start: start, after: after).first,
+        equals(DateTime.utc(2026, 01, 05, 19, 50, 00)),
+      );
+    });
+    test('(MINUTELY)', () {
+      final rule = RecurrenceRule.fromString('RRULE:FREQ=MINUTELY;INTERVAL=1');
+      final start = DateTime.utc(2026, 01, 05, 18, 50, 01);
+      final after = DateTime.utc(2026, 01, 05, 20, 24, 54, 548, 180);
+      expect(
+        rule.getInstances(start: start, after: after).first,
+        equals(DateTime.utc(2026, 01, 05, 20, 25, 01)),
+      );
+    });
+    test('(SECONDLY)', () {
+      final rule = RecurrenceRule.fromString('RRULE:FREQ=SECONDLY;INTERVAL=1');
+      final start = DateTime.utc(2026, 01, 05, 18, 50, 00, 12, 34);
+      final after = DateTime.utc(2026, 01, 06, 21, 24, 54, 548, 180);
+      expect(
+        rule.getInstances(start: start, after: after).first,
+        equals(DateTime.utc(2026, 01, 06, 21, 24, 55, 12, 34)),
+      );
+    });
   });
 }

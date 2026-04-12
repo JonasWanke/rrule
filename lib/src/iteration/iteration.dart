@@ -31,15 +31,16 @@ Iterable<DateTime> getRecurrenceRuleInstances(
   var count = rrule.count;
 
   var currentStart = start;
-  if (rrule.actualInterval == 1 &&
-      count == null &&
-      after != null &&
-      rrule.frequency <= Frequency.daily) {
+
+  if (rrule.actualInterval == 1 && count == null && after != null) {
     // Shortcut for not calculating unnecessary recurrences.
-    currentStart = after;
+    currentStart = after.copyWith(
+      millisecond: start.millisecond,
+      microsecond: start.microsecond,
+    );
   }
 
-  var timeSet = makeTimeSet(rrule, start.timeOfDay);
+  var timeSet = makeTimeSet(rrule, currentStart.timeOfDay);
 
   while (true) {
     final dateSet = makeDateSet(rrule, currentStart.atStartOfDay);
