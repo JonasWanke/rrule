@@ -851,4 +851,25 @@ void main() {
       DateTime.utc(2007, 3, 30, 9, 0, 0),
     ],
   );
+  testRrule(
+    '#82: Calculation of frequency SECONDLY is not increasing seconds correctly',
+    string: 'RRULE:FREQ=SECONDLY;INTERVAL=21',
+    rrule: RecurrenceRule(
+      frequency: Frequency.secondly,
+      interval: 21,
+    ),
+    start: DateTime.utc(1997, 9, 2, 9, 0, 3),
+    expected: [
+      DateTime.utc(1997, 9, 2, 9, 0, 03),
+      DateTime.utc(1997, 9, 2, 9, 0, 24),
+      DateTime.utc(1997, 9, 2, 9, 0, 45),
+      DateTime.utc(1997, 9, 2, 9, 1, 06),
+      DateTime.utc(1997, 9, 2, 9, 1, 27),
+      DateTime.utc(1997, 9, 2, 9, 1, 48),
+      DateTime.utc(1997, 9, 2, 9, 2, 09),
+      DateTime.utc(1997, 9, 2, 9, 2, 30),
+      DateTime.utc(1997, 9, 2, 9, 2, 51),
+    ],
+    isInfinite: true,
+  );
 }
