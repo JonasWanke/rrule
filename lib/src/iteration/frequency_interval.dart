@@ -131,7 +131,7 @@ extension _FrequencyIntervalCalculation on DateTime {
 
     while (true) {
       final minutes = seconds ~/ Duration.secondsPerMinute;
-      final secondsWithoutMinutes = minutes % Duration.secondsPerMinute;
+      final secondsWithoutMinutes = seconds % Duration.secondsPerMinute;
       if (minutes > 0) {
         newValue = newValue._addMinutes(
           minutes,
