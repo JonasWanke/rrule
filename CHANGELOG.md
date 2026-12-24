@@ -17,6 +17,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### 📦 Build & CI
 -->
 
+## Unreleased
+
+### 🐛 Bug Fixes
+* Fix negative `BYSETPOS` values selecting the wrong instance with several times per day, instances selected by `BYSETPOS` being repeated or out of order, and `HOURLY` or `MINUTELY` rules with `BYSETPOS` throwing when the start time is filtered out.
+
 ## 0.2.18 · 2026-01-06
 
 ### 🐛 Bug Fixes
