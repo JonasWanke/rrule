@@ -331,4 +331,18 @@ void main() {
       equals(DateTime.utc(2026, 01, 05, 19, 50, 00)),
     );
   });
+  test('BYHOUR, BYMINUTE and BYSECOND in any order', () {
+    final rule = RecurrenceRule.fromString(
+      'RRULE:FREQ=DAILY;BYHOUR=17,9;BYMINUTE=30,0;BYSECOND=5,5',
+    );
+    expect(
+      rule.getInstances(start: DateTime.utc(2024, 1, 1, 9, 15)).take(4),
+      equals([
+        DateTime.utc(2024, 1, 1, 9, 30, 5),
+        DateTime.utc(2024, 1, 1, 17, 0, 5),
+        DateTime.utc(2024, 1, 1, 17, 30, 5),
+        DateTime.utc(2024, 1, 2, 9, 0, 5),
+      ]),
+    );
+  });
 }
