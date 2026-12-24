@@ -54,7 +54,8 @@ bool _isFilteredByWeeks(RecurrenceRule rrule, DateTime date) {
 
   final weekInfo = date.weekInfo;
   final weeksInYear = WeekInfo.weeksInYear(weekInfo.weekBasedYear);
-  final negativeWeekOfYear = weekInfo.weekOfYear - weeksInYear;
+  // -1 is the last week of the year.
+  final negativeWeekOfYear = weekInfo.weekOfYear - weeksInYear - 1;
   if (rrule.hasByWeeks &&
       !rrule.byWeeks.contains(weekInfo.weekOfYear) &&
       !rrule.byWeeks.contains(negativeWeekOfYear)) {

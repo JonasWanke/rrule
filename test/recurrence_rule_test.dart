@@ -331,4 +331,14 @@ void main() {
       equals(DateTime.utc(2026, 01, 05, 19, 50, 00)),
     );
   });
+  test('Negative BYWEEKNO counts from the last week', () {
+    final rule = RecurrenceRule.fromString(
+      'RRULE:FREQ=YEARLY;BYWEEKNO=-1;BYDAY=MO',
+    );
+    // 2025 has 52 weeks and 2026 has 53.
+    expect(
+      rule.getInstances(start: DateTime.utc(2025)).take(2),
+      equals([DateTime.utc(2025, 12, 22), DateTime.utc(2026, 12, 28)]),
+    );
+  });
 }
