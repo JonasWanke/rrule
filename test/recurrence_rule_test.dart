@@ -331,4 +331,36 @@ void main() {
       equals(DateTime.utc(2026, 01, 05, 19, 50, 00)),
     );
   });
+  test('Negative BYSETPOS with several times per day', () {
+    final rule = RecurrenceRule.fromString(
+      'RRULE:FREQ=MONTHLY;BYDAY=MO;BYHOUR=9,17;BYSETPOS=-1,1',
+    );
+    expect(
+      rule.getInstances(start: DateTime.utc(2024)).take(4),
+      equals([
+        DateTime.utc(2024, 1, 1, 9),
+        DateTime.utc(2024, 1, 29, 17),
+        DateTime.utc(2024, 2, 5, 9),
+        DateTime.utc(2024, 2, 26, 17),
+      ]),
+    );
+  });
+  test('BYSETPOS positions selecting the same instance', () {
+    final rule = RecurrenceRule.fromString(
+      'RRULE:FREQ=MONTHLY;BYDAY=-1TH,5MO;BYSETPOS=2,-1',
+    );
+    expect(
+      rule.getInstances(start: DateTime.utc(1999, 11)).take(2),
+      equals([DateTime.utc(1999, 11, 29), DateTime.utc(1999, 12, 30)]),
+    );
+  });
+  test('BYSETPOS when the start time is filtered out', () {
+    final rule = RecurrenceRule.fromString(
+      'RRULE:FREQ=HOURLY;BYHOUR=17,19;BYSETPOS=1',
+    );
+    expect(
+      rule.getInstances(start: DateTime.utc(2024, 1, 1, 6)).take(2),
+      equals([DateTime.utc(2024, 1, 1, 17), DateTime.utc(2024, 1, 1, 19)]),
+    );
+  });
 }
