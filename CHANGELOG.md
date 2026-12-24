@@ -17,6 +17,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### 📦 Build & CI
 -->
 
+## Unreleased
+
+### 🐛 Bug Fixes
+* Fix negative `BYWEEKNO` values selecting the week before the right one.
+
 ## 0.2.18 · 2026-01-06
 
 ### 🐛 Bug Fixes
