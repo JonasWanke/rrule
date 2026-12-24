@@ -234,20 +234,22 @@ class RecurrenceRule {
 
   @override
   int get hashCode {
+    // Lists are hashed by content, as `==` compares them.
+    const equality = DeepCollectionEquality();
     return Object.hash(
       frequency,
       until,
       count,
       interval,
-      bySeconds,
-      byMinutes,
-      byHours,
-      byWeekDays,
-      byMonthDays,
-      byYearDays,
-      byWeeks,
-      byMonths,
-      bySetPositions,
+      equality.hash(bySeconds),
+      equality.hash(byMinutes),
+      equality.hash(byHours),
+      equality.hash(byWeekDays),
+      equality.hash(byMonthDays),
+      equality.hash(byYearDays),
+      equality.hash(byWeeks),
+      equality.hash(byMonths),
+      equality.hash(bySetPositions),
     );
   }
 

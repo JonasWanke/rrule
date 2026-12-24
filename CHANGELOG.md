@@ -17,6 +17,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### 📦 Build & CI
 -->
 
+## Unreleased
+
+### 🐛 Bug Fixes
+* Equal `RecurrenceRule`s now have equal `hashCode`s ([#87](https://github.com/JonasWanke/rrule/issues/87)).
+
 ## 0.2.18 · 2026-01-06
 
 ### 🐛 Bug Fixes
