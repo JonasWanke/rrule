@@ -99,6 +99,9 @@ RecurrenceRule _prepare(RecurrenceRule rrule, DateTime start) {
       rrule.byYearDays.isEmpty &&
       rrule.byWeeks.isEmpty;
 
+  // The time set is built in list order, so the times must be sorted.
+  List<int> sorted(List<int> values) => values.toSet().toList()..sort();
+
   return RecurrenceRule(
     frequency: rrule.frequency,
     until: rrule.until,
@@ -106,13 +109,13 @@ RecurrenceRule _prepare(RecurrenceRule rrule, DateTime start) {
     interval: rrule.interval,
     bySeconds: rrule.bySeconds.isEmpty && rrule.frequency < Frequency.secondly
         ? [start.second]
-        : rrule.bySeconds,
+        : sorted(rrule.bySeconds),
     byMinutes: rrule.byMinutes.isEmpty && rrule.frequency < Frequency.minutely
         ? [start.minute]
-        : rrule.byMinutes,
+        : sorted(rrule.byMinutes),
     byHours: rrule.byHours.isEmpty && rrule.frequency < Frequency.hourly
         ? [start.hour]
-        : rrule.byHours,
+        : sorted(rrule.byHours),
     byWeekDays: byDatesEmpty && rrule.frequency == Frequency.weekly
         ? [ByWeekDayEntry(start.weekday)]
         : rrule.byWeekDays,

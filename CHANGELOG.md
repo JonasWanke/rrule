@@ -17,6 +17,11 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### 📦 Build & CI
 -->
 
+## Unreleased
+
+### 🐛 Bug Fixes
+* Fix instances being out of order, repeated or skipped when `BYHOUR`, `BYMINUTE` or `BYSECOND` aren't sorted.
+
 ## 0.2.18 · 2026-01-06
 
 ### 🐛 Bug Fixes
