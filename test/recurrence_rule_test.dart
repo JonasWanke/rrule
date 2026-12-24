@@ -331,4 +331,12 @@ void main() {
       equals(DateTime.utc(2026, 01, 05, 19, 50, 00)),
     );
   });
+  test('#87: Equal rules have equal hash codes', () {
+    const input = 'RRULE:FREQ=MONTHLY;BYDAY=+2MO,TU;BYMONTH=3;BYHOUR=9';
+    final a = RecurrenceRule.fromString(input);
+    final b = RecurrenceRule.fromString(input);
+    expect(a, equals(b));
+    expect(a.hashCode, equals(b.hashCode));
+    expect({a, b}, hasLength(1));
+  });
 }
